@@ -13,6 +13,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType as TypeTextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class AddPostsFormType extends AbstractType
 {
@@ -20,14 +21,20 @@ class AddPostsFormType extends AbstractType
     {
         $builder
             ->add('title', TypeTextType::class, [
-                'label' => 'Titre'
+                'label' => 'Titre',
+                'constraints' => [
+                    new NotBlank()
+                ]
             ])
             ->add('content', TextareaType::class, [
                 'label' => 'Contenu'
             ])
             ->add('featuredImage', FileType::class, [
                 'label' => 'Image',
-                'mapped' => false
+                'mapped' => false,
+                'attr' => [  
+                        'accept' => 'image/png, image/jpeg, image/webp'       
+                ]
             ])
             ->add('categories', EntityType::class, [
                 'class' => Categories::class,

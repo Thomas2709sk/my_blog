@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\Posts;
 use App\Form\AddPostsFormType;
 use App\Repository\UserRepository;
+use App\Service\PictureService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +25,7 @@ class PostsController extends AbstractController
     }
 
         #[Route('/add', name: 'add')]
-    public function add(Request $request, UserRepository $userRepository, SluggerInterface $slugger, EntityManagerInterface $em): Response
+    public function add(Request $request, UserRepository $userRepository, PictureService $pictureService, SluggerInterface $slugger, EntityManagerInterface $em): Response
     {
         $post = new Posts();
 
@@ -36,9 +37,13 @@ class PostsController extends AbstractController
 
             $post->setSlug(strtolower($slugger->slug($post->getTitle())));
 
-            $post->setUsers($userRepository->find(1));
+            $post->setUsers($this->getUser());
 
-            $post->setFeaturedImage('assets/images/reservations.jpg');
+            $featuredImage = $form->get('featuredImage')->getData();
+
+            $image = $pictureService->square($featuredImage, 'articles', 300);
+
+            $post->setFeaturedImage($image);
 
             $em->persist($post);
             $em->flush();

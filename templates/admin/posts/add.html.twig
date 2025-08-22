@@ -2,13 +2,20 @@
 
 {% block title %}Ajouter un article{% endblock %}
 
+{% block importmap %}
+		{{ importmap(['app', 'addArticle']) }}
+{% endblock %}
+
 {% block body %}
     <section>
-        <h1>Ajouter catégorie</h1>
+        <h1>Ajouter article</h1>
         {{ form_start(form) }}
         {{ form_row(form.title) }}
         {{ form_row(form.content) }}
         {{ form_row(form.featuredImage) }}
+        <div class="preview">
+            <img src="" alt="" width="300">
+        </div>
         {{ form_row(form.categories) }}
         {{ form_row(form.keywords) }}
         <button class="btn btn-primary" type="submit">Ajouter</button>
