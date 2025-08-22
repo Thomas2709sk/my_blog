@@ -24,7 +24,7 @@ class PostsController extends AbstractController
         ]);
     }
 
-        #[Route('/add', name: 'add')]
+    #[Route('/add', name: 'add')]
     public function add(Request $request, UserRepository $userRepository, PictureService $pictureService, SluggerInterface $slugger, EntityManagerInterface $em): Response
     {
         $post = new Posts();
@@ -44,6 +44,8 @@ class PostsController extends AbstractController
             $image = $pictureService->square($featuredImage, 'articles', 300);
 
             $post->setFeaturedImage($image);
+
+            $post->setCreatedAt(new \DateTime());
 
             $em->persist($post);
             $em->flush();

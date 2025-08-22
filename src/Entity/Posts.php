@@ -28,6 +28,9 @@ class Posts
     #[ORM\Column(length: 255)]
     private ?string $featuredImage = null;
 
+    #[ORM\Column(type: 'date')]
+    private \DateTime $createdAt;
+
     #[ORM\ManyToOne(inversedBy: 'posts')]
     #[ORM\JoinColumn(nullable: false)]
     private ?User $users = null;
@@ -196,6 +199,26 @@ class Posts
                 $comment->setPosts(null);
             }
         }
+
+        return $this;
+    }
+
+    /**
+     * Get the value of createdAt
+     */ 
+    public function getCreatedAt()
+    {
+        return $this->createdAt;
+    }
+
+    /**
+     * Set the value of createdAt
+     *
+     * @return  self
+     */ 
+    public function setCreatedAt($createdAt)
+    {
+        $this->createdAt = $createdAt;
 
         return $this;
     }
